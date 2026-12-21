@@ -1,0 +1,6 @@
+# Compiled classes
+bin/
+*.class
+
+# Runtime output
+hashes.txt
