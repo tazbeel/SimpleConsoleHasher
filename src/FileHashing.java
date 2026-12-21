@@ -20,9 +20,9 @@ public class FileHashing {
 			System.out.println("________________________________");
 			System.out.println("File Hasher");
 			System.out.println("________________________________");
-			System.out.println("1. MD5 Hashing Text");
-			System.out.println("2. SHA - 1 Hashing Text");
-			System.out.println("3. SHA - 256 Hashing Text");
+			System.out.println("1. MD5 Hashing Text (insecure: checksums only)");
+			System.out.println("2. SHA - 1 Hashing Text (insecure: checksums only)");
+			System.out.println("3. SHA - 256 Hashing Text (recommended)");
 			System.out.println("4. File Hashing");
 			System.out.println("5. View all Hashes");
 			System.out.println("6. Exit");
@@ -58,6 +58,10 @@ public class FileHashing {
 	}
 
 	private static void displayfile() throws IOException {
+		if (!new File("hashes.txt").exists()) {
+			System.out.println("No hashes saved yet");
+			return;
+		}
 		BufferedReader in = new BufferedReader(new FileReader("hashes.txt"));
 		String line;
 		while((line = in.readLine()) != null)
@@ -70,6 +74,9 @@ public class FileHashing {
 		
 	}
 
+	// MD5 and SHA-1 have practical collision attacks: fine for spotting accidental
+	// file corruption, not for security. None of these fast, unsalted hashes are
+	// suitable for storing passwords (use bcrypt, scrypt or Argon2 for that).
 	public static void MD5HashFunction() throws Exception {
 		System.out.println("Enter Your String you want to hash? "); 
 
@@ -78,7 +85,7 @@ public class FileHashing {
 		System.out.println("You have Entered: " + inputstring);
 
 		MessageDigest md = MessageDigest.getInstance("MD5");
-		md.update(inputstring.getBytes());
+		md.update(inputstring.getBytes(java.nio.charset.StandardCharsets.UTF_8));
 
 		byte byteData[] = md.digest();
 
@@ -115,7 +122,7 @@ public class FileHashing {
 		System.out.println("You have Entered: " + inputstring);
 
 		MessageDigest md = MessageDigest.getInstance("SHA-256");
-		md.update(inputstring.getBytes());
+		md.update(inputstring.getBytes(java.nio.charset.StandardCharsets.UTF_8));
 
 		byte byteData[] = md.digest();
 
@@ -150,7 +157,7 @@ public class FileHashing {
 		System.out.println("You have Entered: " + inputstring);
 
 		MessageDigest md = MessageDigest.getInstance("SHA-1");
-		md.update(inputstring.getBytes());
+		md.update(inputstring.getBytes(java.nio.charset.StandardCharsets.UTF_8));
 
 		byte byteData[] = md.digest();
 
@@ -180,9 +187,9 @@ public class FileHashing {
 
 	public static void FileHashings() throws Exception {
 		String hash = null;
-		System.out.println("1.MD5 File Hash");
-		System.out.println("2.SHA-1 File Hash");
-		System.out.println("3.SHA-256 File Hash");
+		System.out.println("1.MD5 File Hash (insecure: checksums only)");
+		System.out.println("2.SHA-1 File Hash (insecure: checksums only)");
+		System.out.println("3.SHA-256 File Hash (recommended)");
 		System.out.println("How do you want to hash your file?:  ");
 
 		Scanner input2 = new Scanner(System.in);
