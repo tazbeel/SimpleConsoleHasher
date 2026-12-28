@@ -36,4 +36,4 @@ The menu labels MD5 and SHA-1 as insecure and marks SHA-256 as recommended.
 
 ## Author
 
-Tazzzzzzzzzz
+tazbeel
